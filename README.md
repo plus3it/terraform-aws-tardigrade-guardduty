@@ -20,25 +20,24 @@ You can find example implementations of this module in the tests folder (create_
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 0.15 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.69.1 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.69.1 |
 
 ## Resources
 
-| Name | Type |
-|------|------|
+No resources.
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_detector_features"></a> [detector\_features](#input\_detector\_features) | Manages Amazon GuardDuty detector features. To disable a feature after it has been enabled, be sure to *apply* the feature with 'status' set to 'DISABLED' and 'exclude' set to 'false'. | <pre>object({<br/>    S3_DATA_EVENTS = optional(object({<br/>      exclude = optional(bool, false)<br/>      status  = optional(string, "ENABLED")<br/>      region  = optional(string)<br/>    }), {})<br/>    EBS_MALWARE_PROTECTION = optional(object({<br/>      exclude = optional(bool, false)<br/>      status  = optional(string, "ENABLED")<br/>      region  = optional(string)<br/>    }), {})<br/>    EKS_AUDIT_LOGS = optional(object({<br/>      exclude = optional(bool, false)<br/>      status  = optional(string, "ENABLED")<br/>      region  = optional(string)<br/>    }), {})<br/>    LAMBDA_NETWORK_LOGS = optional(object({<br/>      exclude = optional(bool, false)<br/>      status  = optional(string, "ENABLED")<br/>      region  = optional(string)<br/>    }), {})<br/>    RDS_LOGIN_EVENTS = optional(object({<br/>      exclude = optional(bool, false)<br/>      status  = optional(string, "ENABLED")<br/>      region  = optional(string)<br/>      additional_configuration = optional(object({<br/>        RDS_DATA_RISK = optional(object({<br/>          status = optional(string, "DISABLED")<br/>        }), {})<br/>      }), {})<br/>    }), {})<br/>    EKS_RUNTIME_MONITORING = optional(object({<br/>      exclude = optional(bool, true)<br/>      status  = optional(string, "DISABLED")<br/>      region  = optional(string)<br/>      additional_configuration = optional(object({<br/>        EKS_ADDON_MANAGEMENT = optional(object({<br/>          status = optional(string, "DISABLED")<br/>        }), {})<br/>      }), {})<br/>    }), {})<br/>    RUNTIME_MONITORING = optional(object({<br/>      exclude = optional(bool, true)<br/>      status  = optional(string, "DISABLED")<br/>      region  = optional(string)<br/>      additional_configuration = optional(object({<br/>        EC2_AGENT_MANAGEMENT = optional(object({<br/>          status = optional(string, "DISABLED")<br/>        }), {})<br/>        ECS_FARGATE_AGENT_MANAGEMENT = optional(object({<br/>          status = optional(string, "DISABLED")<br/>        }), {})<br/>        EKS_ADDON_MANAGEMENT = optional(object({<br/>          status = optional(string, "DISABLED")<br/>        }), {})<br/>      }), {})<br/>    }), {})<br/>  })</pre> | `{}` | no |
 | <a name="input_enable"></a> [enable](#input\_enable) | (Optional) Enable GuardDuty monitoring and feedback reporting. Setting to false is equivalent to 'suspending' GuardDuty. Defaults to true. | `bool` | `true` | no |
 | <a name="input_filters"></a> [filters](#input\_filters) | GuardDuty filter configuration list | <pre>list(object({<br/>    name        = string                   # (Required) The name of your filter.  SPACES ARE NOT ALOWED<br/>    description = string                   # (Optional) Description of the filter.<br/>    rank        = number                   # (Required) Specifies the position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.<br/>    action      = string                   # (Required) Specifies the action that is to be applied to the findings that match the filter. Can be one of ARCHIVE or NOOP.<br/>    tags        = map(string)              # (Optional) - The tags that you want to add to the Filter resource. A tag consists of a key and a value.<br/>    criterion = list(object({              # (Represents the criteria to be used in the filter for querying findings. Contains one or more criterion blocks<br/>      field                 = string       # (Required) The name of the field to be evaluated. The full list of field names can be found in AWS documentation.<br/>      equals                = list(string) # (Optional) List of string values to be evaluated.<br/>      not_equals            = list(string) # (Optional) List of string values to be evaluated.<br/>      greater_than          = string       # (Optional) A value to be evaluated. Accepts either an integer or a date in RFC 3339 format.<br/>      greater_than_or_equal = string       # (Optional) A value to be evaluated. Accepts either an integer or a date in RFC 3339 format.<br/>      less_than             = string       # (Optional) A value to be evaluated. Accepts either an integer or a date in RFC 3339 format.<br/>      less_than_or_equal    = string       # (Optional) A value to be evaluated. Accepts either an integer or a date in RFC 3339 format.<br/>    }))<br/>  }))</pre> | `[]` | no |
@@ -51,7 +50,7 @@ You can find example implementations of this module in the tests folder (create_
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_detector"></a> [detector](#output\_detector) | GuardDuty detector |
 | <a name="output_filter"></a> [filter](#output\_filter) | GuardDuty filter |
 | <a name="output_ipset"></a> [ipset](#output\_ipset) | GuardDuty ipset |
